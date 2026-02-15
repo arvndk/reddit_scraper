@@ -1,0 +1,68 @@
+# ─────────────────────────────────────────────────────────────
+# Reddit Scraper Configuration
+# ─────────────────────────────────────────────────────────────
+#
+# HOW TO USE:
+#   1. Fill in the fields below
+#   2. Run:  python scraper.py
+#   3. Results appear in the output folder as CSV files
+#
+# IMPORTANT: keyword search requires at least a subreddit or
+#            author to be set (this is an Arctic Shift API
+#            limitation — the API won't accept a keyword-only
+#            search without a subreddit or author filter).
+#
+# NOTE: Comment keyword search is slower than post search
+#       (uses Postgres full-text search on the server side).
+#       If it times out, the scraper automatically splits the
+#       date range into smaller chunks and retries. Setting
+#       'after' and 'before' dates is recommended when
+#       searching comments by keyword.
+#
+# DATE FORMAT: "YYYY-MM-DD" e.g. "2024-01-01"
+#   You can also use offsets like "1year", "6m", "30d"
+#
+# KEYWORD TIPS:
+#   "word1 word2"       → must contain both (any order)
+#   '"word1 word2"'     → must appear in that exact order
+#   "word1 OR word2"    → either word
+#   "word1 -word2"      → word1 but NOT word2
+# ─────────────────────────────────────────────────────────────
+
+# What to search for (leave empty to get all posts/comments
+# matching the other filters)
+keyword: "nato"
+
+# Filter by subreddit (without the r/ prefix)
+# For multiple subreddits, use comma-separated values:
+#   subreddit: "wallstreetbets, stocks, investing"
+subreddit: "denmark, politics"
+
+# Filter by author (without the u/ prefix, leave empty for any)
+author: ""
+
+# Date range — leave empty for no limit
+after: "2024-01-01"
+before: "2024-12-31"
+
+# ─── What to search ─────────────────────────────────────────
+
+# Search for posts matching the keyword in title/body
+search_posts: true
+
+# Search for comments matching the keyword
+search_comments: false
+
+# After finding matching posts, also download ALL comments
+# under those posts (slow — one extra request per post)
+fetch_post_comments: false
+
+# ─── Output ──────────────────────────────────────────────────
+
+# Folder where CSV files will be saved
+output_dir: "./results"
+
+# ─── Rate limiting ───────────────────────────────────────────
+
+# Seconds to wait between API requests (be respectful)
+delay_between_requests: 1
